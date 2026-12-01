@@ -4,7 +4,7 @@
 
 -- LESSON 1: Create Your First Database 
 
--- CREATE DATABASE Ganesh_SQL; 
+CREATE DATABASE Ganesh_SQL; 
 
 USE Ganesh_SQL;
 
