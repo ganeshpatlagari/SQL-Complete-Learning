@@ -205,8 +205,8 @@ FROM Employees;
 
 --  calculate the average salary in each department ?
 -- SELECT Department, AVG(Salary)
-FROM Employees
-GROUP BY Department;
+-- FROM Employees
+-- GROUP BY Department;
 
 
 
