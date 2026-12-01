@@ -1,0 +1,215 @@
+ -- ===================================== 
+ -- GANESH PATLAGARI SQL LEARNING JOURNEY 
+ -- ===================================== 
+
+-- LESSON 1: Create Your First Database 
+
+-- CREATE DATABASE Ganesh_SQL; 
+
+USE Ganesh_SQL;
+
+
+
+-- ===================================== 
+ -- LESSON 2: TABLE CREATION 
+ -- ===================================== 
+     
+     CREATE TABLE Employees ( 
+         EmployeeID INT, 
+         EmployeeName VARCHAR(50),
+         Age INT, 
+         Salary DECIMAL(10,2) 
+     ); 
+
+     -- ===================================== 
+     -- LESSON 3: INSERT DATA 
+     -- ===================================== 
+      
+  INSERT INTO Employees
+ (EmployeeID, EmployeeName, Age, Salary)
+ VALUES
+ (1, 'Ganesh', 25, 35000),
+ (2, 'Indu', 25, 40000),
+ (3, 'Eva', 26, 45000),
+ (4, 'Priya', 27, 27000),
+ (5, 'Suresh', 32, 48000),
+ (6, 'Mahesh', 22, 28000),
+ (7, 'Donglee', 23, 34000),
+ (8, 'Peter Marker', 32, 32000),
+ (9, 'Lucky', 19, 18000),
+ (10, 'Lucy', 28, 32000);
+
+
+SHOW TABLES;
+SELECT * FROM Employees;
+DELETE FROM Employees
+WHERE EmployeeName = 'Ganesh'
+AND EmployeeID <> 1;
+
+-- ==========================================
+-- PART 6: LESSON 4: SELECT 
+-- ===========================================
+
+-- Display employeeNames 
+SELECT EmployeeName
+FROM Employees;
+
+-- Display salaries
+SELECT Salary
+FROM Employees;
+
+-- Display names and salaries
+SELECT EmployeeName, Salary
+FROM Employees;
+
+-- Display names and ages
+SELECT EmployeeName,Age
+FROM Employees;
+
+-- Display everything
+SELECT*
+FROM Employees;
+
+-- ========================================
+-- PART 7: LESSON 5: WHERE 
+-- ========================================
+-- "Show me employees earning more than £40,000." ?
+SELECT*
+FROM Employees
+WHERE Salary > 40000;
+
+-- Find employees earning less than £40,000: ?
+SELECT*
+FROM Employees
+WHERE Salary < 40000;
+
+-- Find Ganesh: 
+SELECT*
+FROM Employees
+WHERE EmployeeName = 'Ganesh';
+
+-- Find employees aged 25: 
+SELECT*
+FROM Employees
+WHERE Age = 25;
+
+-- Find employees earning exactly 48,000: 
+SELECT*
+FROM Employees
+WHERE Salary = 48000;
+
+-- ====================================
+-- PART 8: LESSON 6: AND, OR, NOT 
+-- ====================================
+
+-- AND ( Both conditions must be true )
+-- Find employees earning above £35,000 AND aged above 25. 
+
+SELECT*
+FROM Employees
+WHERE Salary > 35000
+AND Age > 25;
+
+-- OR ( At least one condition must be true )
+
+-- Find employees aged 22 OR 30 ?
+
+SELECT*
+FROM Employees
+WHERE Age = 25
+OR Age = 32;
+
+-- NOT ( Excludes a condition )
+
+-- Find everyone except Ganesh. 
+
+SELECT*
+FROM Employees
+WHERE NOT EmployeeName = 'Ganesh';
+
+-- ==============================================
+-- PART 9: LESSON 7: ORDER BY 
+-- ==============================================
+
+-- Lowest salary first 
+SELECT*
+FROM Employees
+ORDER BY Salary ASC;
+
+-- Highest salary first 
+SELECT*
+FROM Employees
+ORDER BY Salary DESC;
+
+-- Names alphabetically 
+SELECT*
+FROM Employees
+ORDER BY EmployeeName ASC;
+
+-- ============================================
+-- PART 10: LESSON 8: UPDATE 
+-- ============================================
+
+-- Imagine Ganesh's salary increases from £35,000 to £40,000. 
+
+UPDATE Employees
+SET Salary = 39000
+WHERE EmployeeID = 1;
+
+-- Check the result: 
+
+SELECT*
+FROM Employees
+WHERE EmployeeID = 1;
+
+-- ===============================================
+-- PART 11: LESSON 9: DELETE 
+-- ===============================================
+
+-- Imagine an employee leaves the company.
+-- Delete Priya:
+DELETE FROM Employees
+WHERE EmployeeID = 4;
+
+-- CHECK 
+SELECT*
+FROM Employees;
+
+-- ===============================================
+-- PART 12: LESSON 10: AGGREGATE FUNCTIONS 
+-- ===============================================
+
+-- Count employees ( extremely useful for data analysts)
+SELECT COUNT(*)
+FROM Employees;
+
+-- Calculate total salaries 
+SELECT SUM(Salary)
+FROM Employees;
+
+-- Calculate average salary 
+SELECT AVG(Salary)
+FROM Employees;
+
+-- Find highest salary 
+SELECT MAX(Salary)
+FROM Employees;
+
+-- Find lowest salary 
+SELECT MIN(Salary)
+FROM Employees;
+
+-- ================================================
+PART 13: LESSON 11: GROUP BY 
+-- ================================================
+
+--  calculate the average salary in each department ?
+SELECT Department, AVG(Salary)
+FROM Employees
+GROUP BY Department;
+
+
+
+
+
+
