@@ -200,11 +200,11 @@ SELECT MIN(Salary)
 FROM Employees;
 
 -- ================================================
-PART 13: LESSON 11: GROUP BY 
+-- PART 13: LESSON 11: GROUP BY 
 -- ================================================
 
 --  calculate the average salary in each department ?
-SELECT Department, AVG(Salary)
+-- SELECT Department, AVG(Salary)
 FROM Employees
 GROUP BY Department;
 
