@@ -15,7 +15,7 @@ USE Ganesh_SQL;
  -- ===================================== 
      
      CREATE TABLE Employees ( 
-         EmployeeID INT, 
+         EmployeeID INT PRIMARY KEY, 
          EmployeeName VARCHAR(50),
          Age INT, 
          Salary DECIMAL(10,2) 
